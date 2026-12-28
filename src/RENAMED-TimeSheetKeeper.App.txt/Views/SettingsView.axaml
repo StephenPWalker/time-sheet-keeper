@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TimeSheetKeeper.App.ViewModels"
+             x:Class="TimeSheetKeeper.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="12" MaxWidth="760" HorizontalAlignment="Left">
+      <TextBlock Classes="h1" Text="Goals &amp; Settings" />
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="Income goals" />
+          <Grid ColumnDefinitions="220,*" RowDefinitions="Auto,Auto" RowSpacing="10">
+            <TextBlock Text="Weekly income goal" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Column="1" Value="{Binding WeeklyGoal}" Minimum="0" Increment="50" FormatString="N2" Width="220" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="1" Text="Monthly income goal" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding MonthlyGoal}" Minimum="0" Increment="100" FormatString="N2" Width="220" HorizontalAlignment="Left" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="How you work" />
+          <Grid ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+            <TextBlock Text="Default hourly rate" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Column="1" Value="{Binding DefaultRate}" Minimum="0" Increment="5" FormatString="N2" Width="220" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="1" Text="Max hours per day" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding MaxHoursPerDay}" Minimum="0.25" Maximum="24" Increment="0.5" FormatString="0.##" Width="220" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="2" Text="Working days" VerticalAlignment="Center" />
+            <WrapPanel Grid.Row="2" Grid.Column="1">
+              <CheckBox Content="Mon" IsChecked="{Binding Monday}" Margin="0,0,8,0" />
+              <CheckBox Content="Tue" IsChecked="{Binding Tuesday}" Margin="0,0,8,0" />
+              <CheckBox Content="Wed" IsChecked="{Binding Wednesday}" Margin="0,0,8,0" />
+              <CheckBox Content="Thu" IsChecked="{Binding Thursday}" Margin="0,0,8,0" />
+              <CheckBox Content="Fri" IsChecked="{Binding Friday}" Margin="0,0,8,0" />
+              <CheckBox Content="Sat" IsChecked="{Binding Saturday}" Margin="0,0,8,0" />
+              <CheckBox Content="Sun" IsChecked="{Binding Sunday}" />
+            </WrapPanel>
+          </Grid>
+          <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="10">
+            <TextBlock Text="{Binding GoalHint}" TextWrapping="Wrap" />
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="Display &amp; export" />
+          <Grid ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+            <TextBlock Grid.Row="2" Text="Appearance" VerticalAlignment="Center" />
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="10">
+              <ComboBox ItemsSource="{x:Static vm:SettingsViewModel.ThemeOptions}" SelectedIndex="{Binding ThemeModeIndex}" Width="180" />
+              <TextBlock Text="Applies immediately" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="Currency symbol" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding CurrencySymbol}" Width="80" HorizontalAlignment="Left" MaxLength="4" />
+            <TextBlock Grid.Row="1" Text="Your name (on timesheets)" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding OwnerName}" Width="320" HorizontalAlignment="Left" Watermark="e.g. Alex Smith" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Classes="primary" Content="Save settings" Command="{Binding SaveCommand}" Padding="20,8" />
+        <TextBlock Text="{Binding Status}" VerticalAlignment="Center" Classes="muted" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TimeSheetKeeper.App.ViewModels"
+        xmlns:v="using:TimeSheetKeeper.App.Views"
+        x:Class="TimeSheetKeeper.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Time Sheet Keeper"
+        Width="1440" Height="900" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource PageBrush}">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource HeaderBrush}" Padding="20,8">
+      <DockPanel>
+        <ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding IsDarkMode}"
+                      OnContent="Dark mode" OffContent="Dark mode" Foreground="White"
+                      VerticalAlignment="Center" ToolTip.Tip="Switch between light and dark theme" />
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <TextBlock Text="Time Sheet Keeper" Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+          <TextBlock Text="Track your time, hit your income goals" Foreground="{DynamicResource HeaderSubTextBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <TabControl Classes="nav" TabStripPlacement="Left" Padding="0"
+                SelectedIndex="{Binding SelectedTabIndex}">
+      <TabItem Header="Calendar">
+        <v:CalendarView DataContext="{Binding Calendar}" />
+      </TabItem>
+      <TabItem Header="Planner">
+        <v:PlannerView DataContext="{Binding Planner}" />
+      </TabItem>
+      <TabItem Header="Goals &amp; Settings">
+        <v:SettingsView DataContext="{Binding Goals}" />
+      </TabItem>
+      <TabItem Header="Export">
+        <v:ExportView DataContext="{Binding Export}" />
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

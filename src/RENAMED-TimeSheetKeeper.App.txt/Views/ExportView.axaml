@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TimeSheetKeeper.App.ViewModels"
+             x:Class="TimeSheetKeeper.App.Views.ExportView"
+             x:DataType="vm:ExportViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="16" Spacing="12" MaxWidth="760" HorizontalAlignment="Left">
+      <TextBlock Classes="h1" Text="Export timesheets" />
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Year" VerticalAlignment="Center" />
+            <NumericUpDown Value="{Binding Year}" Minimum="2000" Maximum="2100" Increment="1" FormatString="0" Width="140" />
+            <TextBlock Text="Month" VerticalAlignment="Center" Margin="12,0,0,0" />
+            <ComboBox ItemsSource="{x:Static vm:ExportViewModel.MonthNames}" SelectedIndex="{Binding MonthIndex}" Width="160" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Classes="primary" Content="Export month…" Command="{Binding ExportMonthCommand}" Padding="18,8" />
+            <Button Classes="primary" Content="Export whole year…" Command="{Binding ExportYearCommand}" Padding="18,8" />
+          </StackPanel>
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap"
+                     Classes.error="{Binding IsError}">
+            <TextBlock.Styles>
+              <Style Selector="TextBlock.error">
+                <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+              </Style>
+            </TextBlock.Styles>
+          </TextBlock>
+          <Button Content="Open exported file" Command="{Binding OpenLastExportCommand}" IsVisible="{Binding HasLastExport}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h2" Text="What's in the spreadsheet" />
+          <TextBlock TextWrapping="Wrap" Text="• Monthly export: a summary (total hours, earnings, goal progress, average rate), every time slot in a filterable table with totals, plus weekly and per-client breakdowns." />
+          <TextBlock TextWrapping="Wrap" Text="• Yearly export: a year summary with each month against your monthly goal, a per-client breakdown, an 'All Entries' sheet, and one sheet per month you worked." />
+          <TextBlock TextWrapping="Wrap" Text="• Totals are live formulas, so edits you make in Excel or LibreOffice recalculate. Sheets are set up to print landscape, one page wide." />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

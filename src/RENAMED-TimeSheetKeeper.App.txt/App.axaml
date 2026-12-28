@@ -1,0 +1,145 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TimeSheetKeeper.App.App"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AccentBrush" Color="#2F6FB3" />
+          <SolidColorBrush x:Key="AccentHoverBrush" Color="#245A93" />
+          <SolidColorBrush x:Key="AccentSoftBrush" Color="#E7F0FA" />
+          <SolidColorBrush x:Key="PageBrush" Color="#F4F6F9" />
+          <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#DDE3EA" />
+          <SolidColorBrush x:Key="MutedTextBrush" Color="#66717F" />
+          <SolidColorBrush x:Key="GoodBrush" Color="#2E8B57" />
+          <SolidColorBrush x:Key="WarnBrush" Color="#C0392B" />
+          <SolidColorBrush x:Key="DangerHoverBrush" Color="#FBE3E1" />
+          <SolidColorBrush x:Key="WeekendTextBrush" Color="#8A94A3" />
+          <SolidColorBrush x:Key="SelectedDayBrush" Color="#E67E22" />
+          <SolidColorBrush x:Key="TodayRowBrush" Color="#FFF4E0" />
+          <SolidColorBrush x:Key="HeaderBrush" Color="#2F6FB3" />
+          <SolidColorBrush x:Key="HeaderSubTextBrush" Color="#CFE0F2" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AccentBrush" Color="#3D82CC" />
+          <SolidColorBrush x:Key="AccentHoverBrush" Color="#5596DB" />
+          <SolidColorBrush x:Key="AccentSoftBrush" Color="#22344A" />
+          <SolidColorBrush x:Key="PageBrush" Color="#14181D" />
+          <SolidColorBrush x:Key="CardBrush" Color="#1D232B" />
+          <SolidColorBrush x:Key="CardBorderBrush" Color="#2F3944" />
+          <SolidColorBrush x:Key="MutedTextBrush" Color="#9AA5B3" />
+          <SolidColorBrush x:Key="GoodBrush" Color="#4CB07D" />
+          <SolidColorBrush x:Key="WarnBrush" Color="#EE7B72" />
+          <SolidColorBrush x:Key="DangerHoverBrush" Color="#4A2626" />
+          <SolidColorBrush x:Key="WeekendTextBrush" Color="#6E7986" />
+          <SolidColorBrush x:Key="SelectedDayBrush" Color="#F0A050" />
+          <SolidColorBrush x:Key="TodayRowBrush" Color="#3A3121" />
+          <SolidColorBrush x:Key="HeaderBrush" Color="#1A2B40" />
+          <SolidColorBrush x:Key="HeaderSubTextBrush" Color="#9FB6CF" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- Generic white "card" container -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.big">
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource DangerHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="6,2" />
+    </Style>
+
+    <!-- Navigation tabs on the left -->
+    <Style Selector="TabControl.nav > TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="Padding" Value="18,0" />
+      <Setter Property="Margin" Value="8,2" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="TabControl.nav > TabItem:selected">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    </Style>
+
+    <!-- Calendar day cells -->
+    <Style Selector="Button.day">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="1" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.day.weekend">
+      <Setter Property="Foreground" Value="{DynamicResource WeekendTextBrush}" />
+    </Style>
+    <Style Selector="Button.day.today">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="Button.day.selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource SelectedDayBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="Button.day.blank">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+
+    <Style Selector="ProgressBar">
+      <Setter Property="Height" Value="10" />
+      <Setter Property="MinHeight" Value="10" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="CornerRadius" Value="5" />
+    </Style>
+    <Style Selector="ProgressBar.done">
+      <Setter Property="Foreground" Value="{DynamicResource GoodBrush}" />
+    </Style>
+  </Application.Styles>
+</Application>

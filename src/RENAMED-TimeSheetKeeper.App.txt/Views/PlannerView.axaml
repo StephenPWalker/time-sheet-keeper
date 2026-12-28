@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TimeSheetKeeper.App.ViewModels"
+             x:Class="TimeSheetKeeper.App.Views.PlannerView"
+             x:DataType="vm:PlannerViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:PeriodPlanViewModel">
+      <Border Classes="card">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Spacing="6">
+            <TextBlock Classes="h2" Text="{Binding Title}" />
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding DateRange}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+              <TextBlock Classes="big" Text="{Binding EarnedText}" />
+              <TextBlock Classes="muted" Text="{Binding GoalText}" VerticalAlignment="Bottom" Margin="0,0,0,3" />
+            </StackPanel>
+            <ProgressBar Value="{Binding Progress}" Maximum="100" Classes.done="{Binding IsReached}" />
+            <Grid ColumnDefinitions="*,*,*" Margin="0,6,0,0">
+              <StackPanel>
+                <TextBlock Classes="muted" FontSize="11" Text="REMAINING" />
+                <TextBlock FontWeight="SemiBold" Text="{Binding RemainingText}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1">
+                <TextBlock Classes="muted" FontSize="11" Text="HOURS NEEDED" />
+                <TextBlock FontWeight="SemiBold" Text="{Binding HoursText}" />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Classes="muted" FontSize="11" Text="SO FAR" />
+                <TextBlock FontWeight="SemiBold" Text="{Binding LoggedText}" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding CapacityText}" />
+
+            <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="10" Margin="0,6">
+              <ItemsControl ItemsSource="{Binding Advice}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding StringFormat='• {0}'}" TextWrapping="Wrap" Margin="0,2" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+
+            <Grid ColumnDefinitions="110,*,*" Margin="4,4,4,2">
+              <TextBlock Classes="muted" FontSize="11" Text="DAY" />
+              <TextBlock Grid.Column="1" Classes="muted" FontSize="11" Text="LOGGED" />
+              <TextBlock Grid.Column="2" Classes="muted" FontSize="11" Text="PLAN" />
+            </Grid>
+          </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding Days}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DayPlanRowViewModel">
+                  <Border Padding="4,5" CornerRadius="4" Opacity="{Binding Opacity}"
+                          Classes.today="{Binding IsToday}">
+                    <Border.Styles>
+                      <Style Selector="Border.today">
+                        <Setter Property="Background" Value="{DynamicResource TodayRowBrush}" />
+                      </Style>
+                    </Border.Styles>
+                    <Grid ColumnDefinitions="110,*,*">
+                      <TextBlock Text="{Binding DateText}" />
+                      <TextBlock Grid.Column="1" Text="{Binding LoggedText}" />
+                      <TextBlock Grid.Column="2" Text="{Binding PlanText}"
+                                 FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+      </Border>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <ScrollViewer>
+  <DockPanel Margin="16">
+    <!-- Controls -->
+    <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,12" Padding="14,10">
+      <WrapPanel>
+        <TextBlock Classes="h1" Text="Plan your goals" VerticalAlignment="Center" Margin="0,0,24,0" />
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,0,24,0">
+          <TextBlock Text="Plan from" VerticalAlignment="Center" />
+          <CalendarDatePicker SelectedDate="{Binding ReferenceDate}" />
+          <Button Content="Today" Command="{Binding TodayCommand}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock VerticalAlignment="Center">
+            <Run Text="Plan at rate (" /><Run Text="{Binding CurrencySymbol}" /><Run Text="/h)" />
+          </TextBlock>
+          <NumericUpDown Value="{Binding PlanRate}" Increment="5" Minimum="0" FormatString="0.00" Width="150" />
+          <Button Content="Use default" Command="{Binding ResetRateCommand}" />
+        </StackPanel>
+      </WrapPanel>
+    </Border>
+
+    <!-- Recommendations + client rates -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,12,*" Margin="0,0,0,12">
+      <Border Classes="card" Padding="14">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h2" Text="Best way to hit your goals" />
+          <ItemsControl ItemsSource="{Binding Recommendations}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding StringFormat='→ {0}'}" TextWrapping="Wrap" Margin="0,3" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Classes="card" Padding="14">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h2" Text="Your rates by client (last 12 months)" />
+          <TextBlock Classes="muted" Text="Log some time slots with a client to see which work pays best."
+                     TextWrapping="Wrap" IsVisible="{Binding !HasClients}" />
+          <ItemsControl ItemsSource="{Binding Clients}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ClientInsightViewModel">
+                <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,2">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding DetailText}" Classes="muted" FontSize="12" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Text="{Binding RateText}" FontWeight="SemiBold"
+                             VerticalAlignment="Center" Margin="12,0" />
+                  <Button Grid.Column="2" Content="Plan at this rate" FontSize="12"
+                          Command="{Binding UseRateCommand}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- Week and month plans -->
+    <Grid ColumnDefinitions="*,12,*">
+      <ContentControl Content="{Binding Week}" VerticalAlignment="Top" />
+      <ContentControl Grid.Column="2" Content="{Binding Month}" VerticalAlignment="Top" />
+    </Grid>
+  </DockPanel>
+  </ScrollViewer>
+</UserControl>
