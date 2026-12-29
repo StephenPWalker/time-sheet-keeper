@@ -35,6 +35,7 @@ public partial class EntryEditorViewModel : ObservableObject
         int minutes = Duration.ToMinutes(entry.Hours);
         _durationHours = minutes / 60;
         _durationMinutes = minutes % 60;
+        _endTime = EndFrom(_startTime.Value, minutes);
         _rate = entry.Rate;
         _notes = entry.Notes;
     }
@@ -50,8 +51,52 @@ public partial class EntryEditorViewModel : ObservableObject
     [ObservableProperty] private string? _client;
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(Summary))] private bool _hasStartTime;
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(Summary))] private TimeSpan? _startTime;
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(Summary))] private TimeSpan? _endTime;
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(Summary))] private decimal? _durationHours;
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(Summary))] private decimal? _durationMinutes;
+
+    // From/To and hours/minutes describe the same thing, so changing one updates the other.
+    // This stops those updates from triggering each other.
+    private bool _syncing;
+
+    private static TimeSpan EndFrom(TimeSpan start, int minutes) =>
+        TimeOnly.FromTimeSpan(start).AddMinutes(minutes).ToTimeSpan();
+
+    partial void OnStartTimeChanged(TimeSpan? oldValue, TimeSpan? newValue)
+    {
+        // Moving "from" past "to" moves the whole slot rather than turning it into a near-24-hour one.
+        // Slots that already ran past midnight keep their "to".
+        if (oldValue <= EndTime && newValue >= EndTime)
+            UpdateEndTime();
+        else
+            UpdateDuration();
+    }
+
+    partial void OnEndTimeChanged(TimeSpan? value) => UpdateDuration();
+    partial void OnDurationHoursChanged(decimal? value) => UpdateEndTime();
+    partial void OnDurationMinutesChanged(decimal? value) => UpdateEndTime();
+
+    private void UpdateDuration()
+    {
+        if (_syncing || StartTime is not { } from || EndTime is not { } to) return;
+        _syncing = true;
+        SetDuration(Duration.MinutesBetween(TimeOnly.FromTimeSpan(from), TimeOnly.FromTimeSpan(to)));
+        _syncing = false;
+    }
+
+    private void UpdateEndTime()
+    {
+        if (_syncing || StartTime is not { } from) return;
+        _syncing = true;
+        EndTime = EndFrom(from, TotalMinutes);
+        _syncing = false;
+    }
+
+    private void SetDuration(int minutes)
+    {
+        DurationHours = minutes / 60;
+        DurationMinutes = minutes % 60;
+    }
 
     /// <summary>Total duration in whole minutes.</summary>
     private int TotalMinutes =>
@@ -66,9 +111,7 @@ public partial class EntryEditorViewModel : ObservableObject
     {
         decimal h = DurationHours ?? 0, m = DurationMinutes ?? 0;
         if (h == Math.Floor(h) && m == Math.Floor(m) && m is >= 0 and < 60) return;
-        int total = Math.Max(0, TotalMinutes);
-        DurationHours = total / 60;
-        DurationMinutes = total % 60;
+        SetDuration(Math.Max(0, TotalMinutes));
     }
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(Summary))] private decimal? _rate;
     [ObservableProperty] private string? _notes;
@@ -83,7 +126,8 @@ public partial class EntryEditorViewModel : ObservableObject
             if (HasStartTime && StartTime is { } st && h > 0)
             {
                 var start = TimeOnly.FromTimeSpan(st);
-                text += $"   ·   {start:HH\\:mm} – {start.AddMinutes(TotalMinutes):HH\\:mm}";
+                text += $"   ·   {start:HH\\:mm} – {start.AddMinutes(TotalMinutes, out int days):HH\\:mm}";
+                if (days > 0) text += " (next day)";
             }
             return text;
         }
@@ -97,12 +141,8 @@ public partial class EntryEditorViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SetHours(string hours)
-    {
-        int total = Duration.ToMinutes(decimal.Parse(hours, CultureInfo.InvariantCulture));
-        DurationHours = total / 60;
-        DurationMinutes = total % 60;
-    }
+    private void SetHours(string hours) =>
+        SetDuration(Duration.ToMinutes(decimal.Parse(hours, CultureInfo.InvariantCulture)));
 
     [RelayCommand]
     private void Save()

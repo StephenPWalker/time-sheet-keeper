@@ -10,6 +10,12 @@ public static class Duration
 
     public static decimal FromMinutes(int minutes) => minutes / 60m;
 
+    /// <summary>
+    /// Whole minutes worked from one time to another. A "to" earlier than "from" is taken as the next day,
+    /// so 22:00 to 02:00 is 4 hours. Equal times are 0.
+    /// </summary>
+    public static int MinutesBetween(TimeOnly from, TimeOnly to) => (int)Math.Round((to - from).TotalMinutes);
+
     /// <summary>"1h 40m", "3h", "45m", "0m".</summary>
     public static string Format(decimal hours)
     {

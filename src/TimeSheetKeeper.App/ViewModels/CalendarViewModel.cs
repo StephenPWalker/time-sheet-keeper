@@ -158,7 +158,7 @@ public partial class CalendarViewModel : ObservableObject
     [RelayCommand]
     private void AddEntry()
     {
-        var defaults = new TimeEntry { Date = SelectedDate, Hours = 1, Rate = S.DefaultRate };
+        var defaults = new TimeEntry { Date = SelectedDate, StartTime = new TimeOnly(9, 0), Hours = 1, Rate = S.DefaultRate };
         // Continue from the end of the last slot that day, if it had a start time.
         var last = DayEntries.Select(c => c.Entry).Where(e => e.EndTime is not null).MaxBy(e => e.EndTime);
         if (last is not null)

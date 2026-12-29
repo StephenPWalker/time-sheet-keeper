@@ -6,9 +6,11 @@ set weekly and monthly income goals, get a day-by-day plan for reaching them, an
 ## Features
 
 - **Year calendar.** All 12 months at a glance, with each day shaded by hours worked. Hover a day for its total and click it to open it.
-- **Time slot cards.** Each slot has a description, client/project, date, optional start time, duration, rate and notes.
+- **Time slot cards.** Each slot has a description, client/project, date, optional from and to times, duration, rate and notes.
+  Set the from and to times and the hours and minutes are worked out for you; change the hours or minutes and the to time
+  follows. A to time earlier than the from time counts as the next day.
   Durations are entered to the minute as hours + minutes (e.g. 1h 40m); you can also type decimal hours such as `1.75`
-  into the Hours box and it becomes 1h 45m. The amount and end time are calculated for you. Quick buttons (15m to 8h). New slots start where the last one
+  into the Hours box and it becomes 1h 45m. The amount is calculated for you. Quick buttons (15m to 8h). New slots start where the last one
   ended, and picking a client you've used before fills in its last rate. Cards can be edited, copied or deleted
   (delete asks for confirmation).
 - **Goals & Settings.** Weekly and monthly income goals, default hourly rate, maximum hours per day, working days, currency

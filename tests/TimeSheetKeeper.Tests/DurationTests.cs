@@ -18,6 +18,14 @@ public class DurationTests
     public void Formats_hours_and_minutes(int minutes, string expected) =>
         Assert.Equal(expected, Duration.Format(Duration.FromMinutes(minutes)));
 
+    [Theory]
+    [InlineData("09:00", "10:40", 100)]
+    [InlineData("22:00", "02:00", 240)]   // past midnight
+    [InlineData("23:59", "00:00", 1)]
+    [InlineData("09:00", "09:00", 0)]
+    public void Works_out_minutes_between_from_and_to(string from, string to, int expected) =>
+        Assert.Equal(expected, Duration.MinutesBetween(TimeOnly.Parse(from), TimeOnly.Parse(to)));
+
     [Fact]
     public void Sums_of_thirds_of_an_hour_format_cleanly()
     {

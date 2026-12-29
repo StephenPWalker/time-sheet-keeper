@@ -115,14 +115,23 @@
                                  FilterMode="ContainsOrdinal" MinimumPrefixLength="0" Watermark="Optional" />
               </StackPanel>
 
-              <Grid ColumnDefinitions="*,12,*">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Date" FontSize="12" Classes="muted" />
+                <CalendarDatePicker SelectedDate="{Binding Date}" HorizontalAlignment="Stretch" />
+              </StackPanel>
+
+              <CheckBox Content="Record from and to times" IsChecked="{Binding HasStartTime}" FontSize="12" MinHeight="0" Padding="4,0" />
+
+              <Grid ColumnDefinitions="*,12,*" IsVisible="{Binding HasStartTime}">
                 <StackPanel Spacing="4">
-                  <TextBlock Text="Date" FontSize="12" Classes="muted" />
-                  <CalendarDatePicker SelectedDate="{Binding Date}" HorizontalAlignment="Stretch" />
+                  <TextBlock Text="From" FontSize="12" Classes="muted" />
+                  <TimePicker SelectedTime="{Binding StartTime}"
+                              ClockIdentifier="24HourClock" MinuteIncrement="1" HorizontalAlignment="Stretch" MinWidth="0" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" Spacing="4">
-                  <CheckBox Content="Start time" IsChecked="{Binding HasStartTime}" FontSize="12" MinHeight="0" Padding="4,0" />
-                  <TimePicker SelectedTime="{Binding StartTime}" IsEnabled="{Binding HasStartTime}"
+                  <TextBlock Text="To" FontSize="12" Classes="muted" />
+                  <TimePicker SelectedTime="{Binding EndTime}"
+                              ToolTip.Tip="Earlier than the from time means the next day."
                               ClockIdentifier="24HourClock" MinuteIncrement="1" HorizontalAlignment="Stretch" MinWidth="0" />
                 </StackPanel>
               </Grid>
